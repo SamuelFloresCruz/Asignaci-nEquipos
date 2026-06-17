@@ -4,35 +4,40 @@
     ViewData["Title"] = "Editar jugador";
 }
 
-<h1>Editar jugador</h1>
-
-<form asp-action="Edit" method="post">
-    <input type="hidden" asp-for="PlayerId" />
-    <div class="mb-3">
-        <label asp-for="FirstName" class="form-label"></label>
-        <input asp-for="FirstName" class="form-control" />
-        <span asp-validation-for="FirstName" class="text-danger"></span>
+<div class="page-shell">
+    <div class="panel" style="max-width: 560px;">
+        <h1 class="panel-title">Editar Jugador</h1>
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="PlayerId" />
+            <div class="mb-3">
+                <label asp-for="FirstName" class="form-label"></label>
+                <input asp-for="FirstName" class="form-control" />
+                <span asp-validation-for="FirstName" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="LastName" class="form-label"></label>
+                <input asp-for="LastName" class="form-control" />
+                <span asp-validation-for="LastName" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Position" class="form-label"></label>
+                <input asp-for="Position" class="form-control" />
+                <span asp-validation-for="Position" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="TeamId" class="form-label">Equipo</label>
+                <select asp-for="TeamId" class="form-select" asp-items="ViewBag.TeamId">
+                    <option value="">-- Seleccione un equipo --</option>
+                </select>
+                <span asp-validation-for="TeamId" class="text-danger"></span>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-gradient">Guardar</button>
+                <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
     </div>
-    <div class="mb-3">
-        <label asp-for="LastName" class="form-label"></label>
-        <input asp-for="LastName" class="form-control" />
-        <span asp-validation-for="LastName" class="text-danger"></span>
-    </div>
-    <div class="mb-3">
-        <label asp-for="Position" class="form-label"></label>
-        <input asp-for="Position" class="form-control" />
-        <span asp-validation-for="Position" class="text-danger"></span>
-    </div>
-    <div class="mb-3">
-        <label asp-for="TeamId" class="form-label">Equipo</label>
-        <select asp-for="TeamId" class="form-select" asp-items="ViewBag.TeamId">
-            <option value="">-- Seleccione un equipo --</option>
-        </select>
-        <span asp-validation-for="TeamId" class="text-danger"></span>
-    </div>
-    <button type="submit" class="btn btn-primary">Guardar</button>
-    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
-</form>
+</div>
 
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}

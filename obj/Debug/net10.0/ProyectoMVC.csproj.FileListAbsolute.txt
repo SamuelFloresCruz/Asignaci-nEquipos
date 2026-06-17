@@ -128,7 +128,6 @@ C:\Users\user\Downloads\ACT-4\ProyectoMVC\obj\Debug\net10.0\scopedcss\Views\Shar
 C:\Users\user\Downloads\ACT-4\ProyectoMVC\obj\Debug\net10.0\scopedcss\bundle\ProyectoMVC.styles.css
 C:\Users\user\Downloads\ACT-4\ProyectoMVC\obj\Debug\net10.0\scopedcss\projectbundle\ProyectoMVC.bundle.scp.css
 C:\Users\user\Downloads\ACT-4\ProyectoMVC\obj\Debug\net10.0\compressed\pssjprnoko-{0}-61n19gt1b8-61n19gt1b8.gz
-C:\Users\user\Downloads\ACT-4\ProyectoMVC\obj\Debug\net10.0\compressed\xxycrccnxs-{0}-xtxxf3hu2r-xtxxf3hu2r.gz
 C:\Users\user\Downloads\ACT-4\ProyectoMVC\obj\Debug\net10.0\compressed\iybbwswaau-{0}-bqjiyaj88i-bqjiyaj88i.gz
 C:\Users\user\Downloads\ACT-4\ProyectoMVC\obj\Debug\net10.0\compressed\dcfd1g1ift-{0}-c2jlpeoesf-c2jlpeoesf.gz
 C:\Users\user\Downloads\ACT-4\ProyectoMVC\obj\Debug\net10.0\compressed\g0ft7fhqcd-{0}-erw9l3u2r3-erw9l3u2r3.gz
@@ -188,8 +187,6 @@ C:\Users\user\Downloads\ACT-4\ProyectoMVC\obj\Debug\net10.0\compressed\yb2ahraph
 C:\Users\user\Downloads\ACT-4\ProyectoMVC\obj\Debug\net10.0\compressed\a9iau3ash3-{0}-muycvpuwrr-muycvpuwrr.gz
 C:\Users\user\Downloads\ACT-4\ProyectoMVC\obj\Debug\net10.0\compressed\9fiz3tcron-{0}-87fc7y1x7t-87fc7y1x7t.gz
 C:\Users\user\Downloads\ACT-4\ProyectoMVC\obj\Debug\net10.0\compressed\8sh95w5t4q-{0}-mlv21k5csn-mlv21k5csn.gz
-C:\Users\user\Downloads\ACT-4\ProyectoMVC\obj\Debug\net10.0\compressed\fyr9cfwsb6-{0}-92z313tumi-92z313tumi.gz
-C:\Users\user\Downloads\ACT-4\ProyectoMVC\obj\Debug\net10.0\compressed\57v0o8i1np-{0}-92z313tumi-92z313tumi.gz
 C:\Users\user\Downloads\ACT-4\ProyectoMVC\obj\Debug\net10.0\staticwebassets.build.json
 C:\Users\user\Downloads\ACT-4\ProyectoMVC\obj\Debug\net10.0\staticwebassets.build.json.cache
 C:\Users\user\Downloads\ACT-4\ProyectoMVC\obj\Debug\net10.0\staticwebassets.development.json
@@ -201,4 +198,8 @@ C:\Users\user\Downloads\ACT-4\ProyectoMVC\obj\Debug\net10.0\refint\ProyectoMVC.d
 C:\Users\user\Downloads\ACT-4\ProyectoMVC\obj\Debug\net10.0\ProyectoMVC.pdb
 C:\Users\user\Downloads\ACT-4\ProyectoMVC\obj\Debug\net10.0\ProyectoMVC.genruntimeconfig.cache
 C:\Users\user\Downloads\ACT-4\ProyectoMVC\obj\Debug\net10.0\ref\ProyectoMVC.dll
-C:\Users\user\Downloads\ACT-4\ProyectoMVC\obj\Debug\net10.0\compressed\6umt7n5xch-{0}-th3lo3uyg1-th3lo3uyg1.gz
+c:\Users\user\Downloads\ACT-4\ProyectoMVC\obj\Debug\net10.0\ProyectoMVC.sourcelink.json
+c:\Users\user\Downloads\ACT-4\ProyectoMVC\obj\Debug\net10.0\compressed\fyr9cfwsb6-{0}-401gn38uz3-401gn38uz3.gz
+c:\Users\user\Downloads\ACT-4\ProyectoMVC\obj\Debug\net10.0\compressed\57v0o8i1np-{0}-401gn38uz3-401gn38uz3.gz
+c:\Users\user\Downloads\ACT-4\ProyectoMVC\obj\Debug\net10.0\compressed\6umt7n5xch-{0}-lngh0ztj76-lngh0ztj76.gz
+c:\Users\user\Downloads\ACT-4\ProyectoMVC\obj\Debug\net10.0\compressed\xxycrccnxs-{0}-oejwycydyb-oejwycydyb.gz

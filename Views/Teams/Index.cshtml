@@ -4,77 +4,78 @@
     ViewData["Title"] = "Equipos";
     var totalTeams = Model.Count();
     var totalPlayers = Model.Sum(t => t.Players.Count);
-    var colors = new[] { "border-blue", "border-orange", "border-purple" };
+    var themes = new[] { ("cyan", "cyan"), ("orange", "orange"), ("purple", "purple") };
 }
 
 <div class="page-shell">
-    <div class="page-header mb-4">
-        <div>
-            <div class="page-label">Equipo</div>
-            <h1 class="page-title">Gestionar Equipos</h1>
+    <div class="toolbar">
+        <div class="search-panel" data-search-target=".team-card">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" class="search-input" placeholder="Buscar equipos..." data-search-input />
         </div>
-        <a class="btn btn-gradient btn-lg" asp-action="Create">+ Nuevo Equipo</a>
+        <a class="btn btn-gradient" asp-action="Create">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Nuevo Equipo
+        </a>
     </div>
 
-    <div class="row g-3 mb-4">
-        <div class="col-lg-6">
-            <div class="search-panel p-3 rounded-4">
-                <input type="search" class="form-control search-input" placeholder="Buscar equipos..." />
-            </div>
+    <div class="stats-grid stats-grid-3">
+        <div class="stat-card purple">
+            <div class="stat-title">Total Equipos</div>
+            <div class="stat-value">@totalTeams</div>
         </div>
-    </div>
-
-    <div class="row g-3 mb-4 stats-grid">
-        <div class="col-md-4">
-            <div class="stat-card p-4 rounded-4">
-                <div class="stat-title">Total Equipos</div>
-                <div class="stat-value">@totalTeams</div>
-            </div>
+        <div class="stat-card pink">
+            <div class="stat-title">Deportes</div>
+            <div class="stat-value">@totalTeams</div>
         </div>
-        <div class="col-md-4">
-            <div class="stat-card p-4 rounded-4">
-                <div class="stat-title">Deportes</div>
-                <div class="stat-value">@totalTeams</div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="stat-card p-4 rounded-4">
-                <div class="stat-title">Jugadores Asignados</div>
-                <div class="stat-value">@totalPlayers</div>
-            </div>
+        <div class="stat-card cyan">
+            <div class="stat-title">Jugadores Asignados</div>
+            <div class="stat-value">@totalPlayers</div>
         </div>
     </div>
 
     @if (!Model.Any())
     {
-        <div class="panel rounded-4 p-4 text-center text-muted">No hay equipos registrados aún.</div>
+        <div class="empty-state panel">No hay equipos registrados aún.</div>
     }
     else
     {
-        <div class="row g-4">
-            @{int index = 0;}
+        <div class="teams-grid">
+            @{ int index = 0; }
             @foreach (var team in Model)
             {
-                <div class="col-md-6 col-lg-4">
-                    <div class="card team-card h-100 rounded-4 overflow-hidden p-0">
-                        <div class="team-card-top @colors[index % colors.Length]"></div>
-                        <div class="p-3">
-                            <div class="d-flex align-items-center gap-3 mb-3">
-                                <div class="team-icon">🏆</div>
-                                <div class="flex-grow-1">
-                                    <h3 class="team-title">@team.Name</h3>
-                                    <div class="team-subtitle text-muted">@team.City</div>
-                                </div>
+                var theme = themes[index % themes.Length];
+                <div class="team-card" data-search="@($"{team.Name} {team.City} {team.Coach}".ToLower())">
+                    <div class="team-card-top @theme.Item1"></div>
+                    <div class="team-card-body">
+                        <div class="team-card-header">
+                            <div class="team-icon @theme.Item1">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                             </div>
-                            <div class="team-info mb-3">
-                                <div><span class="info-key">Deporte:</span> Fútbol</div>
-                                <div><span class="info-key">Entrenador:</span> @team.Coach</div>
-                                <div><span class="info-key">Jugadores:</span> <span class="badge badge-text">@team.Players.Count</span></div>
+                            <div>
+                                <h3 class="team-title">@team.Name</h3>
+                                <div class="team-subtitle">@team.City</div>
                             </div>
-                            <div class="d-flex gap-2 flex-wrap">
-                                <a class="btn btn-outline-light btn-sm flex-grow-1" asp-action="Edit" asp-route-id="@team.TeamId">✏️</a>
-                                <a class="btn btn-danger btn-sm flex-grow-1" asp-action="Delete" asp-route-id="@team.TeamId">🗑️</a>
+                            <div class="team-card-actions">
+                                <a class="btn-action" asp-action="Edit" asp-route-id="@team.TeamId" title="Editar">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                                </a>
+                                <a class="btn-action btn-action-danger" asp-action="Delete" asp-route-id="@team.TeamId" title="Eliminar">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                                </a>
                             </div>
+                        </div>
+                        <div class="team-info-row">
+                            <span class="info-key">Deporte</span>
+                            <span class="badge-sport @theme.Item1">Fútbol</span>
+                        </div>
+                        <div class="team-info-row">
+                            <span class="info-key">Entrenador</span>
+                            <span>@team.Coach</span>
+                        </div>
+                        <div class="team-info-row">
+                            <span class="info-key">Jugadores</span>
+                            <span class="player-count @theme.Item1">@team.Players.Count</span>
                         </div>
                     </div>
                 </div>

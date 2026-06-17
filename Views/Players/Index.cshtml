@@ -5,60 +5,48 @@
     var totalPlayers = Model.Count();
     var assignedPlayers = Model.Count(p => p.Team != null);
     var freePlayers = totalPlayers - assignedPlayers;
+    var distinctPositions = Model.Select(p => p.Position).Where(p => !string.IsNullOrEmpty(p)).Distinct().Count();
 }
 
 <div class="page-shell">
-    <div class="page-header mb-4">
-        <div>
-            <div class="page-label">Jugadores</div>
-            <h1 class="page-title">Gestión de Jugadores</h1>
+    <div class="toolbar">
+        <div class="search-panel" data-search-target="#players-table tbody tr">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" class="search-input" placeholder="Buscar jugadores..." data-search-input />
         </div>
-        <a class="btn btn-gradient btn-lg" asp-action="Create">+ Nuevo Jugador</a>
+        <a class="btn btn-gradient" asp-action="Create">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Nuevo Jugador
+        </a>
     </div>
 
-    <div class="row g-3 mb-4">
-        <div class="col-lg-6">
-            <div class="search-panel p-3 rounded-4">
-                <input type="search" class="form-control search-input" placeholder="Buscar jugadores..." />
-            </div>
+    <div class="stats-grid stats-grid-4">
+        <div class="stat-card purple">
+            <div class="stat-title">Total Jugadores</div>
+            <div class="stat-value">@totalPlayers</div>
         </div>
-    </div>
-
-    <div class="row g-3 mb-4 stats-grid">
-        <div class="col-md-3">
-            <div class="stat-card p-4 rounded-4">
-                <div class="stat-title">Total Jugadores</div>
-                <div class="stat-value">@totalPlayers</div>
-            </div>
+        <div class="stat-card orange">
+            <div class="stat-title">Sin Equipo</div>
+            <div class="stat-value">@freePlayers</div>
         </div>
-        <div class="col-md-3">
-            <div class="stat-card p-4 rounded-4">
-                <div class="stat-title">Sin Equipo</div>
-                <div class="stat-value">@freePlayers</div>
-            </div>
+        <div class="stat-card cyan">
+            <div class="stat-title">En Equipo</div>
+            <div class="stat-value">@assignedPlayers</div>
         </div>
-        <div class="col-md-3">
-            <div class="stat-card p-4 rounded-4">
-                <div class="stat-title">En Equipo</div>
-                <div class="stat-value">@assignedPlayers</div>
-            </div>
-        </div>
-        <div class="col-md-3">
-            <div class="stat-card p-4 rounded-4">
-                <div class="stat-title">Posiciones</div>
-                <div class="stat-value">@totalPlayers</div>
-            </div>
+        <div class="stat-card pink">
+            <div class="stat-title">Posiciones</div>
+            <div class="stat-value">@distinctPositions</div>
         </div>
     </div>
 
     @if (!Model.Any())
     {
-        <div class="panel rounded-4 p-4 text-center text-muted">No hay jugadores registrados aún.</div>
+        <div class="empty-state panel">No hay jugadores registrados aún.</div>
     }
     else
     {
-        <div class="table-container rounded-4 overflow-hidden">
-            <table class="table table-players">
+        <div class="table-container">
+            <table class="table-players" id="players-table">
                 <thead>
                     <tr>
                         <th>#</th>
@@ -70,18 +58,39 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @{int count = 1;}
+                    @{ int count = 1; }
                     @foreach (var player in Model)
                     {
-                        <tr>
+                        var initials = $"{player.FirstName[0]}{player.LastName[0]}".ToUpper();
+                        <tr data-search="@($"{player.FirstName} {player.LastName} {player.Position} {player.Team?.Name}".ToLower())">
                             <td><span class="badge-number">@count</span></td>
-                            <td><span class="player-avatar">@player.FirstName.Substring(0,1)@player.LastName.Substring(0,1)</span> <strong>@player.FirstName @player.LastName</strong></td>
-                            <td><span class="badge-position">@player.Position</span></td>
-                            <td>25 años</td>
-                            <td><span class="badge-team">@player.Team?.Name ?? "Sin equipo"</span></td>
                             <td>
-                                <a class="btn-action" asp-action="Edit" asp-route-id="@player.PlayerId">✏️</a>
-                                <a class="btn-action btn-danger-action" asp-action="Delete" asp-route-id="@player.PlayerId">🗑️</a>
+                                <div class="player-cell">
+                                    <span class="player-avatar">@initials</span>
+                                    <span class="player-name">@player.FirstName @player.LastName</span>
+                                </div>
+                            </td>
+                            <td><span class="badge-position">@player.Position</span></td>
+                            <td><span class="age-text">25 años</span></td>
+                            <td>
+                                @if (player.Team != null)
+                                {
+                                    <span class="badge-team">@player.Team.Name</span>
+                                }
+                                else
+                                {
+                                    <span class="badge-team-none">Sin equipo</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="actions-cell">
+                                    <a class="btn-action" asp-action="Edit" asp-route-id="@player.PlayerId" title="Editar">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                                    </a>
+                                    <a class="btn-action btn-action-danger" asp-action="Delete" asp-route-id="@player.PlayerId" title="Eliminar">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                                    </a>
+                                </div>
                             </td>
                         </tr>
                         count++;

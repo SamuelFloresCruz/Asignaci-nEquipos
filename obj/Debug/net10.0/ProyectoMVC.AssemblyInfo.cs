@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ProyectoMVC")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+52d0c99875272b4eddec1dddd4557fdb2b66beba")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+609096a919d014f007dd957b4c1b32a165a99281")]
 [assembly: System.Reflection.AssemblyProductAttribute("ProyectoMVC")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ProyectoMVC")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
