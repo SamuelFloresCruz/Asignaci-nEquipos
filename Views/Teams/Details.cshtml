@@ -1,0 +1,43 @@
+@model ProyectoMVC.Models.Team
+
+@{
+    ViewData["Title"] = "Detalles del equipo";
+}
+
+<h1>Detalles del equipo</h1>
+
+<div class="mb-3">
+    <h3>@Model.Name</h3>
+    <p><strong>Entrenador:</strong> @Model.Coach</p>
+    <p><strong>Ciudad:</strong> @Model.City</p>
+</div>
+
+<div class="mb-3">
+    <h4>Jugadores asignados</h4>
+    @if (!Model.Players.Any())
+    {
+        <p class="text-muted">No hay jugadores asignados a este equipo.</p>
+    }
+    else
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Posición</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var player in Model.Players)
+                {
+                    <tr>
+                        <td>@player.FirstName @player.LastName</td>
+                        <td>@player.Position</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+<a asp-action="Index" class="btn btn-secondary">Volver</a>

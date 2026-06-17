@@ -1,0 +1,93 @@
+@model IEnumerable<ProyectoMVC.Models.Player>
+
+@{
+    ViewData["Title"] = "Jugadores";
+    var totalPlayers = Model.Count();
+    var assignedPlayers = Model.Count(p => p.Team != null);
+    var freePlayers = totalPlayers - assignedPlayers;
+}
+
+<div class="page-shell">
+    <div class="page-header mb-4">
+        <div>
+            <div class="page-label">Jugadores</div>
+            <h1 class="page-title">Gestión de Jugadores</h1>
+        </div>
+        <a class="btn btn-gradient btn-lg" asp-action="Create">+ Nuevo Jugador</a>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-lg-6">
+            <div class="search-panel p-3 rounded-4">
+                <input type="search" class="form-control search-input" placeholder="Buscar jugadores..." />
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4 stats-grid">
+        <div class="col-md-3">
+            <div class="stat-card p-4 rounded-4">
+                <div class="stat-title">Total Jugadores</div>
+                <div class="stat-value">@totalPlayers</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card p-4 rounded-4">
+                <div class="stat-title">Sin Equipo</div>
+                <div class="stat-value">@freePlayers</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card p-4 rounded-4">
+                <div class="stat-title">En Equipo</div>
+                <div class="stat-value">@assignedPlayers</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card p-4 rounded-4">
+                <div class="stat-title">Posiciones</div>
+                <div class="stat-value">@totalPlayers</div>
+            </div>
+        </div>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="panel rounded-4 p-4 text-center text-muted">No hay jugadores registrados aún.</div>
+    }
+    else
+    {
+        <div class="table-container rounded-4 overflow-hidden">
+            <table class="table table-players">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Jugador</th>
+                        <th>Posición</th>
+                        <th>Edad</th>
+                        <th>Equipo</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{int count = 1;}
+                    @foreach (var player in Model)
+                    {
+                        <tr>
+                            <td><span class="badge-number">@count</span></td>
+                            <td><span class="player-avatar">@player.FirstName.Substring(0,1)@player.LastName.Substring(0,1)</span> <strong>@player.FirstName @player.LastName</strong></td>
+                            <td><span class="badge-position">@player.Position</span></td>
+                            <td>25 años</td>
+                            <td><span class="badge-team">@player.Team?.Name ?? "Sin equipo"</span></td>
+                            <td>
+                                <a class="btn-action" asp-action="Edit" asp-route-id="@player.PlayerId">✏️</a>
+                                <a class="btn-action btn-danger-action" asp-action="Delete" asp-route-id="@player.PlayerId">🗑️</a>
+                            </td>
+                        </tr>
+                        count++;
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

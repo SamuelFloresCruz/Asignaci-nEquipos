@@ -1,0 +1,85 @@
+@model IEnumerable<ProyectoMVC.Models.Team>
+
+@{
+    ViewData["Title"] = "Equipos";
+    var totalTeams = Model.Count();
+    var totalPlayers = Model.Sum(t => t.Players.Count);
+    var colors = new[] { "border-blue", "border-orange", "border-purple" };
+}
+
+<div class="page-shell">
+    <div class="page-header mb-4">
+        <div>
+            <div class="page-label">Equipo</div>
+            <h1 class="page-title">Gestionar Equipos</h1>
+        </div>
+        <a class="btn btn-gradient btn-lg" asp-action="Create">+ Nuevo Equipo</a>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-lg-6">
+            <div class="search-panel p-3 rounded-4">
+                <input type="search" class="form-control search-input" placeholder="Buscar equipos..." />
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4 stats-grid">
+        <div class="col-md-4">
+            <div class="stat-card p-4 rounded-4">
+                <div class="stat-title">Total Equipos</div>
+                <div class="stat-value">@totalTeams</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card p-4 rounded-4">
+                <div class="stat-title">Deportes</div>
+                <div class="stat-value">@totalTeams</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card p-4 rounded-4">
+                <div class="stat-title">Jugadores Asignados</div>
+                <div class="stat-value">@totalPlayers</div>
+            </div>
+        </div>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="panel rounded-4 p-4 text-center text-muted">No hay equipos registrados aún.</div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @{int index = 0;}
+            @foreach (var team in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card team-card h-100 rounded-4 overflow-hidden p-0">
+                        <div class="team-card-top @colors[index % colors.Length]"></div>
+                        <div class="p-3">
+                            <div class="d-flex align-items-center gap-3 mb-3">
+                                <div class="team-icon">🏆</div>
+                                <div class="flex-grow-1">
+                                    <h3 class="team-title">@team.Name</h3>
+                                    <div class="team-subtitle text-muted">@team.City</div>
+                                </div>
+                            </div>
+                            <div class="team-info mb-3">
+                                <div><span class="info-key">Deporte:</span> Fútbol</div>
+                                <div><span class="info-key">Entrenador:</span> @team.Coach</div>
+                                <div><span class="info-key">Jugadores:</span> <span class="badge badge-text">@team.Players.Count</span></div>
+                            </div>
+                            <div class="d-flex gap-2 flex-wrap">
+                                <a class="btn btn-outline-light btn-sm flex-grow-1" asp-action="Edit" asp-route-id="@team.TeamId">✏️</a>
+                                <a class="btn btn-danger btn-sm flex-grow-1" asp-action="Delete" asp-route-id="@team.TeamId">🗑️</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                index++;
+            }
+        </div>
+    }
+</div>

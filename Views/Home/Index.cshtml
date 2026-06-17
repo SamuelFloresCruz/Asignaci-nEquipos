@@ -1,0 +1,49 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<section class="hero">
+    <div class="row align-items-center">
+        <div class="col-lg-7">
+            <h1 class="display-5 fw-bold">Control total de equipos y jugadores</h1>
+            <p class="lead">Administra los equipos, agrega jugadores, asigna plantillas y gestiona tu liga desde una sola aplicación.</p>
+            <div class="d-flex flex-column flex-sm-row gap-2 mt-4">
+                <a class="btn btn-primary btn-lg" asp-controller="Teams" asp-action="Index">Ver Equipos</a>
+                <a class="btn btn-outline-light btn-lg" asp-controller="Players" asp-action="Index">Ver Jugadores</a>
+            </div>
+        </div>
+        <div class="col-lg-5 text-center mt-4 mt-lg-0">
+            <div class="card shadow-lg" style="border-radius: 1.75rem; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);">
+                <div class="card-body py-5">
+                    <h5 class="card-title text-white">Dashboard rápido</h5>
+                    <p class="card-text text-white-75">Accede a la gestión de equipos y jugadores desde un diseño moderno y claro.</p>
+                    <div class="d-grid gap-2">
+                        <a class="btn btn-light" asp-controller="Teams" asp-action="Create">Crear Equipo</a>
+                        <a class="btn btn-outline-light" asp-controller="Players" asp-action="Create">Crear Jugador</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="row gy-4">
+    <div class="col-md-6">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Módulo de Equipos</h5>
+                <p class="card-text">Crea, edita, elimina y consulta los equipos registrados en la aplicación con filtros simples y una vista clara.</p>
+                <a class="btn btn-primary" asp-controller="Teams" asp-action="Index">Administrar Equipos</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Módulo de Jugadores</h5>
+                <p class="card-text">Registra jugadores y asignalos a equipos para mantener la plantilla organizada y actualizada.</p>
+                <a class="btn btn-primary" asp-controller="Players" asp-action="Index">Administrar Jugadores</a>
+            </div>
+        </div>
+    </div>
+</div>

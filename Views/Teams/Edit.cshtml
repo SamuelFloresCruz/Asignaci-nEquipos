@@ -1,0 +1,32 @@
+@model ProyectoMVC.Models.Team
+
+@{
+    ViewData["Title"] = "Editar equipo";
+}
+
+<h1>Editar equipo</h1>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="TeamId" />
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Coach" class="form-label"></label>
+        <input asp-for="Coach" class="form-control" />
+        <span asp-validation-for="Coach" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="City" class="form-label"></label>
+        <input asp-for="City" class="form-control" />
+        <span asp-validation-for="City" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

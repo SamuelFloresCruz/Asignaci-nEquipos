@@ -1,0 +1,24 @@
+@model ProyectoMVC.Models.Team
+
+@{
+    ViewData["Title"] = "Eliminar equipo";
+}
+
+<h1>Eliminar equipo</h1>
+
+<div class="alert alert-warning">
+    <strong>Atención:</strong> eliminar este equipo desvinculará a todos los jugadores asignados.
+</div>
+
+<div class="mb-3">
+    <p><strong>Nombre:</strong> @Model.Name</p>
+    <p><strong>Entrenador:</strong> @Model.Coach</p>
+    <p><strong>Ciudad:</strong> @Model.City</p>
+    <p><strong>Jugadores asignados:</strong> @Model.Players.Count</p>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="TeamId" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
